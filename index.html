@@ -1,0 +1,1246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<meta name="color-scheme" content="dark">
+<title>Troopod × LSI · Website, SEO & Brand Proposal</title>
+<meta name="claude:search" content="An agency proposal for a laser show and projection mapping company's new website, SEO, logo and company profile. The proposed homepage runs live inside a laptop and a phone frame, with an auto-scrolling tour, full-screen view and a guide to each scroll animation. Also covers scope, timeline, revision policy, pricing with a bundle, and terms. Dark statement-of-work style with a sidebar.">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/@phosphor-icons/web@2.1.1"></script>
+<style>
+  :root {
+    --bg: #0B0B0D;
+    --bg2: #111116;
+    --bg3: #18181F;
+    --bg4: #1F1F28;
+    --accent: #8B6BF7;
+    --accent2: #7B5CF5;
+    --accent-lt: #B49CFB;
+    --accent-dim: rgba(139,107,247,0.08);
+    --accent-border: rgba(139,107,247,0.22);
+    --accent-glow: rgba(139,107,247,0.18);
+    --green: #4FD18B;
+    --green-dim: rgba(79,209,139,0.1);
+    --amber: #E8A23D;
+    --amber-dim: rgba(232,162,61,0.1);
+    --text: #F2F2F4;
+    --text2: #8E8EA0;
+    --text3: #50505C;
+    --border: rgba(255,255,255,0.055);
+    --border2: rgba(255,255,255,0.1);
+    --radius: 14px;
+    --radius-sm: 9px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    font-size: 15px;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(800px 500px at 85% -5%, rgba(139,107,247,0.13), transparent 60%),
+      radial-gradient(600px 400px at -10% 100%, rgba(123,92,245,0.08), transparent 55%);
+  }
+  .shell { display: flex; min-height: 100vh; position: relative; z-index: 1; }
+
+  /* ── SIDEBAR ── */
+  .sidebar {
+    width: 236px;
+    flex-shrink: 0;
+    position: fixed;
+    top: 0; left: 0; bottom: 0;
+    background: rgba(13,13,18,0.7);
+    backdrop-filter: blur(14px);
+    border-right: 1px solid var(--border);
+    display: flex;
+    flex-direction: column;
+    z-index: 100;
+    overflow-y: auto;
+  }
+  .sb-logo {
+    padding: 22px 20px 18px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 11px;
+  }
+  .logo-ic {
+    width: 30px; height: 30px;
+    background: linear-gradient(135deg, var(--accent), var(--accent2));
+    border-radius: 9px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 14px; font-weight: 700; color: #fff;
+    box-shadow: 0 0 20px var(--accent-glow);
+    flex-shrink: 0;
+  }
+  .logo-text { font-size: 15px; font-weight: 600; letter-spacing: -0.3px; }
+  .logo-sub { font-size: 11px; color: var(--text3); margin-top: 1px; font-family: 'DM Mono', monospace; }
+  .sb-group {
+    font-size: 10px;
+    font-weight: 500;
+    color: var(--text3);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    padding: 20px 20px 7px;
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px 20px;
+    cursor: pointer;
+    font-size: 13.5px;
+    color: var(--text2);
+    border-left: 2px solid transparent;
+    transition: all .15s;
+    user-select: none;
+  }
+  .nav:hover { color: var(--text); background: rgba(255,255,255,0.025); }
+  .nav.on { color: var(--accent); border-left-color: var(--accent); background: var(--accent-dim); }
+  .nav-n { font-family: 'DM Mono', monospace; font-size: 11px; color: var(--text3); width: 18px; flex-shrink: 0; }
+  .nav.on .nav-n { color: var(--accent); }
+  .sb-ft {
+    margin-top: auto;
+    padding: 16px 20px;
+    border-top: 1px solid var(--border);
+  }
+  .sb-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 20px;
+    padding: 7px 12px;
+    font-size: 12px;
+    color: var(--accent);
+  }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+  /* ── MAIN ── */
+  .main { margin-left: 236px; flex: 1; min-width: 0; }
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 56px;
+    background: rgba(11,11,13,0.75);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+  .topbar-title { font-size: 14px; font-weight: 500; }
+  .topbar-meta { font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; margin-top: 2px; }
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    background: var(--amber-dim);
+    border: 1px solid rgba(232,162,61,0.28);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--amber);
+    font-weight: 500;
+  }
+  .status-pill .dot { background: var(--amber); }
+
+  .content { padding: 60px 56px 100px; max-width: 900px; margin: 0 auto; }
+  .sec { display: none; animation: fade .5s cubic-bezier(.2,.7,.3,1) both; }
+  .sec.on { display: block; }
+  @keyframes fade { from{opacity:0;transform:translateY(14px)} to{opacity:1;transform:none} }
+
+  /* ── TYPOGRAPHY ── */
+  .eye {
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--accent);
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 36px;
+    font-weight: 600;
+    letter-spacing: -0.9px;
+    line-height: 1.14;
+    margin-bottom: 14px;
+  }
+  h1 em {
+    font-style: normal;
+    background: linear-gradient(120deg, var(--accent-lt), var(--accent));
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .lede {
+    font-size: 16px;
+    color: var(--text2);
+    line-height: 1.75;
+    max-width: 650px;
+    margin-bottom: 36px;
+  }
+  .mlbl {
+    font-size: 11px;
+    color: var(--text3);
+    letter-spacing: 1.3px;
+    text-transform: uppercase;
+    font-family: 'DM Mono', monospace;
+    margin: 32px 0 14px;
+  }
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 30px 0; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 20px 22px;
+    margin-bottom: 10px;
+  }
+  .card-accent {
+    background: var(--accent-dim);
+    border-color: var(--accent-border);
+  }
+  .card-label { font-size: 11px; font-weight: 500; color: var(--accent); letter-spacing: 1px; text-transform: uppercase; font-family: 'DM Mono', monospace; margin-bottom: 7px; }
+  .card-title { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .card-body { font-size: 14px; color: var(--text2); line-height: 1.7; }
+
+  /* ── GRID ── */
+  .g2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .g3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .g4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+
+  /* ── STAT BLOCKS ── */
+  .stat-row { display: flex; gap: 36px; flex-wrap: wrap; margin: 8px 0 4px; }
+  .stat .n { font-size: 32px; font-weight: 600; letter-spacing: -0.8px; color: var(--accent); }
+  .stat .l { font-size: 12.5px; color: var(--text3); margin-top: 4px; }
+
+  /* ── PRODUCT TAG CHIPS ── */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0 4px; }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 8px;
+    padding: 6px 13px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--text);
+  }
+  .chip .ic { color: var(--accent); font-size: 14px; }
+
+  /* ── SCOPE ROWS ── */
+  .scope-item {
+    display: flex;
+    gap: 16px;
+    padding: 18px 0;
+    border-bottom: 1px solid var(--border);
+    align-items: flex-start;
+  }
+  .scope-item:last-child { border-bottom: none; }
+  .scope-num {
+    width: 30px; height: 30px;
+    border-radius: 9px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .scope-body .st { font-size: 15px; font-weight: 600; margin-bottom: 5px; }
+  .scope-body .sd { font-size: 13.5px; color: var(--text2); line-height: 1.65; }
+  .scope-body .tag { display: inline-block; margin-top: 8px; font-size: 11px; font-family: 'DM Mono', monospace; color: var(--accent); background: var(--accent-dim); border: 1px solid var(--accent-border); border-radius: 6px; padding: 3px 9px; }
+  .scope-body .tag-green { color: var(--green); background: var(--green-dim); border-color: rgba(79,209,139,0.22); }
+
+  /* ── TIMELINE ── */
+  .tl-item {
+    display: flex;
+    gap: 16px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .tl-item:last-child { border-bottom: none; }
+  .tl-left { width: 90px; flex-shrink: 0; }
+  .tl-week { font-size: 11.5px; font-family: 'DM Mono', monospace; color: var(--accent); font-weight: 500; }
+  .tl-dur { font-size: 11px; color: var(--text3); margin-top: 2px; }
+  .tl-body .tt { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .tl-body .td { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+  .tl-tag {
+    font-size: 11px;
+    font-family: 'DM Mono', monospace;
+    color: var(--text3);
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    padding: 2px 8px;
+  }
+
+  /* ── REVISION TABLE ── */
+  .rev-table { width: 100%; border-collapse: collapse; margin: 6px 0; }
+  .rev-table th {
+    text-align: left;
+    font-size: 11px;
+    font-weight: 500;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--border2);
+    background: var(--bg3);
+  }
+  .rev-table th:first-child { border-radius: 9px 0 0 0; }
+  .rev-table th:last-child { border-radius: 0 9px 0 0; }
+  .rev-table td {
+    padding: 12px 14px;
+    font-size: 13.5px;
+    color: var(--text2);
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  .rev-table tr:last-child td { border-bottom: none; }
+  .rev-table td:first-child { color: var(--text); font-weight: 500; }
+  .badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 500;
+    border-radius: 6px;
+    padding: 2px 9px;
+    font-family: 'DM Mono', monospace;
+  }
+  .badge-green { background: var(--green-dim); color: var(--green); border: 1px solid rgba(79,209,139,0.22); }
+  .badge-acc { background: var(--accent-dim); color: var(--accent); border: 1px solid var(--accent-border); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); border: 1px solid rgba(232,162,61,0.22); }
+
+  /* ── PRICING ── */
+  .pricing-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin: 4px 0; }
+  .price-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    position: relative;
+  }
+  .price-card.rec { border-color: var(--accent-border); background: linear-gradient(160deg, rgba(139,107,247,0.06) 0%, var(--bg2) 60%); }
+  .price-head {
+    padding: 18px 20px 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .price-tag {
+    position: absolute;
+    top: 14px; right: 14px;
+    font-size: 10px;
+    font-weight: 600;
+    font-family: 'DM Mono', monospace;
+    letter-spacing: .8px;
+    text-transform: uppercase;
+    background: var(--accent);
+    color: #fff;
+    border-radius: 6px;
+    padding: 3px 9px;
+  }
+  .price-type { font-size: 11px; color: var(--accent); font-family: 'DM Mono', monospace; font-weight: 500; margin-bottom: 5px; letter-spacing: .8px; text-transform: uppercase; }
+  .price-name { font-size: 17px; font-weight: 600; margin-bottom: 3px; }
+  .price-sub { font-size: 12.5px; color: var(--text3); }
+  .price-body { padding: 18px 20px; }
+  .price-amount { font-size: 32px; font-weight: 600; color: var(--accent); letter-spacing: -0.8px; margin-bottom: 4px; }
+  .price-breakdown { font-size: 12.5px; color: var(--text3); margin-bottom: 14px; font-family: 'DM Mono', monospace; }
+  .price-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    font-size: 13px;
+    color: var(--text2);
+    margin-bottom: 8px;
+    line-height: 1.5;
+  }
+  .price-item .ck { color: var(--accent); flex-shrink: 0; margin-top: 1px; }
+
+  /* ── TEAM GRID ── */
+  .team-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; }
+  .team-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 16px 14px;
+    text-align: center;
+  }
+  .team-ic {
+    width: 40px; height: 40px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 18px;
+    margin: 0 auto 10px;
+  }
+  .team-name { font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+  .team-role { font-size: 11.5px; color: var(--accent); font-family: 'DM Mono', monospace; }
+  .team-resp { font-size: 12px; color: var(--text3); margin-top: 5px; line-height: 1.5; }
+
+  /* ── DELIVERABLES ── */
+  .del-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .del-item:last-child { border-bottom: none; }
+  .del-ic {
+    width: 34px; height: 34px;
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .del-body .dt { font-size: 14.5px; font-weight: 600; margin-bottom: 3px; }
+  .del-body .dd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── ASSETS ── */
+  .asset-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13.5px;
+    color: var(--text2);
+  }
+  .asset-item:last-child { border-bottom: none; }
+  .asset-item .bullet { color: var(--accent); flex-shrink: 0; margin-top: 3px; }
+  .asset-item strong { color: var(--text); }
+
+  /* ── NEXT STEPS ── */
+  .ns-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ns-item:last-child { border-bottom: none; }
+  .ns-num {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    font-family: 'DM Mono', monospace;
+    flex-shrink: 0;
+  }
+  .ns-body .nt { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .ns-body .nd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+  .ns-own { margin-left: auto; font-size: 11px; color: var(--text3); font-family: 'DM Mono', monospace; border: 1px solid var(--border); background: var(--bg3); border-radius: 6px; padding: 3px 9px; flex-shrink: 0; white-space: nowrap; }
+
+  /* ── FRAMEWORK SECTIONS ── */
+  .fw-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .fw-row:last-child { border-bottom: none; }
+  .fw-order {
+    font-size: 12px;
+    font-family: 'DM Mono', monospace;
+    color: var(--accent-lt);
+    background: var(--accent-dim);
+    border: 1px solid var(--accent-border);
+    border-radius: 7px;
+    padding: 3px 10px;
+    flex-shrink: 0;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .fw-body .ft { font-size: 14.5px; font-weight: 600; margin-bottom: 4px; }
+  .fw-body .fd { font-size: 13px; color: var(--text2); line-height: 1.6; }
+
+  /* ── PAYMENT ── */
+  .pay-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .pay-row:last-child { border-bottom: none; }
+  .pay-label { font-size: 14px; font-weight: 500; }
+  .pay-sub { font-size: 12px; color: var(--text3); margin-top: 2px; }
+  .pay-amount { font-size: 18px; font-weight: 600; color: var(--accent); font-family: 'DM Mono', monospace; }
+
+  /* ── MOBILE NAV ── */
+  .mob-bar {
+    display: none;
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 200;
+    background: rgba(11,11,13,0.95);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    padding: 14px 20px;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .mob-logo { display: flex; align-items: center; gap: 10px; }
+  .mob-logo-ic { width: 28px; height: 28px; background: linear-gradient(135deg, var(--accent), var(--accent2)); border-radius: 8px; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; color: #fff; flex-shrink: 0; }
+  .mob-logo-t { font-size: 14px; font-weight: 600; }
+  .mob-logo-s { font-size: 10px; color: var(--text3); font-family: 'DM Mono', monospace; }
+  .hamburger { background: none; border: 1px solid var(--border2); border-radius: 8px; cursor: pointer; padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+  .hamburger span { display: block; width: 18px; height: 2px; background: var(--text); border-radius: 2px; transition: all .2s; }
+  .mob-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.6); z-index: 149; backdrop-filter: blur(2px); }
+  .mob-overlay.open { display: block; }
+  .sidebar.open { transform: translateX(0) !important; }
+
+  /* ── MOBILE BOTTOM HINT ── */
+  .mob-section-hint {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--bg3);
+    border: 1px solid var(--border2);
+    border-radius: 20px;
+    padding: 8px 16px;
+    font-size: 12px;
+    color: var(--text3);
+    font-family: 'DM Mono', monospace;
+    z-index: 50;
+    white-space: nowrap;
+  }
+
+  @media (max-width: 768px) {
+    .mob-bar { display: flex; }
+    .mob-section-hint { display: block; }
+
+    .sidebar {
+      transform: translateX(-100%);
+      transition: transform .25s cubic-bezier(.2,.7,.3,1);
+      width: 280px;
+      z-index: 150;
+      top: 0;
+      left: 0;
+      right: auto;
+      bottom: 0;
+      height: 100vh;
+    }
+
+    .main { margin-left: 0; padding-top: 60px; }
+
+    .topbar { display: none; }
+
+    .content { padding: 28px 18px 100px; margin: 0 auto; }
+
+    h1 { font-size: 24px; letter-spacing: -0.5px; line-height: 1.2; }
+
+    .lede { font-size: 14.5px; }
+
+    .g2, .g3, .g4 { grid-template-columns: 1fr; }
+
+    .pricing-wrap { grid-template-columns: 1fr; }
+
+    .team-grid { grid-template-columns: 1fr 1fr; }
+
+    /* Metric boxes 2x2 on mobile */
+    .metric-grid { grid-template-columns: 1fr 1fr !important; }
+
+    /* Table scroll on mobile */
+    .rev-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+    .rev-table { min-width: 560px; }
+
+    /* Timeline adjustments */
+    .tl-item { flex-direction: column; gap: 6px; }
+    .tl-left { width: auto; }
+
+    /* Scope items */
+    .scope-item { gap: 12px; }
+    .scope-num { width: 26px; height: 26px; font-size: 11px; flex-shrink: 0; }
+
+    /* Chips wrap */
+    .chips { gap: 6px; }
+    .chip { font-size: 12px; padding: 5px 10px; }
+
+    /* Cards */
+    .card { padding: 16px 16px; }
+
+    /* Fw rows */
+    .fw-row { flex-direction: column; gap: 6px; }
+    .fw-order { width: fit-content; }
+
+    /* Payment rows */
+    .pay-row { flex-wrap: wrap; gap: 4px; }
+    .pay-amount { font-size: 16px; }
+
+    /* Del items */
+    .del-item { gap: 10px; }
+
+    /* Asset items */
+    .asset-item { font-size: 13px; }
+
+    /* Next steps */
+    .ns-item { flex-wrap: wrap; gap: 8px; }
+    .ns-own { margin-left: 0; }
+
+    /* Team cards */
+    .team-card { padding: 14px 12px; }
+    .team-ic { width: 36px; height: 36px; font-size: 16px; }
+    .team-name { font-size: 12px; }
+    .team-role { font-size: 10px; }
+    .team-resp { font-size: 11px; }
+
+    .sb-ft { display: none; }
+  }
+
+  @media (max-width: 380px) {
+    h1 { font-size: 21px; }
+    .team-grid { grid-template-columns: 1fr; }
+    .metric-grid { grid-template-columns: 1fr 1fr !important; }
+  }
+
+  /* ── TRAVELOCAR ADDITIONS ── */
+  .co{display:flex;align-items:center;gap:14px;margin-bottom:34px}
+  .co-t{font-weight:600;font-size:17px;letter-spacing:-.3px}
+  .co-x{color:var(--text3);font-size:18px}
+  .co img{height:24px;width:auto}
+  .metric-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+  .metric{background:var(--bg2);border:1px solid var(--border2);border-radius:14px;padding:22px 18px;text-align:center}
+  .m-n{font-size:36px;font-weight:700;letter-spacing:-1.2px;color:var(--accent);font-family:'DM Mono',monospace;line-height:1}
+  .m-l{font-size:12.5px;color:var(--text3);margin-top:8px;font-weight:500}
+  .chip .ic{color:var(--accent);font-size:16px}
+  .vids{display:grid;grid-template-columns:minmax(0,1fr) 230px;gap:22px;align-items:center;margin-top:6px}
+  .vid{border-radius:14px;overflow:hidden;border:1px solid var(--border2);background:#000;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
+  .vid video{display:block;width:100%;height:auto}
+  .phone{border-radius:32px;padding:9px;background:#1C1C22;border:1px solid #33333D;box-shadow:0 30px 80px -30px rgba(139,107,247,.35)}
+  .phone video{display:block;width:100%;height:auto;border-radius:23px}
+  .vl{margin-top:10px;text-align:center;color:var(--text3);font:500 11.5px 'DM Mono',monospace}
+  .note{margin-top:18px;padding:13px 16px;background:var(--amber-dim);border:1px solid rgba(232,162,61,0.24);border-radius:10px;font-size:13.5px;color:var(--amber);line-height:1.65}
+  .note strong{color:var(--amber)}
+  .x-row{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--border);font-size:13.5px;color:var(--text2)}
+  .x-row:last-child{border-bottom:none}
+  .x-row i{color:var(--amber);font-size:17px;flex-shrink:0;margin-top:2px}
+  .x-row strong{color:var(--text)}
+  .flow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;position:relative}
+  .fstep{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:16px 14px;position:relative}
+  .fstep:not(:last-child)::after{content:"";position:absolute;top:50%;right:-10px;width:10px;height:2px;background:var(--accent-border)}
+  .fs-n{font:500 11px 'DM Mono',monospace;color:var(--accent)}
+  .fstep i{display:block;font-size:24px;color:var(--accent-lt);margin:10px 0 8px}
+  .fs-t{font-size:14px;font-weight:600;line-height:1.3}
+  .fs-d{font-size:12px;color:var(--text3);margin-top:4px;line-height:1.5}
+  .feas{display:flex;gap:14px;align-items:flex-start}
+  .feas>i{font-size:26px;flex-shrink:0}
+  .tl-list{margin:10px 0 0;padding-left:18px;font-size:13.5px;color:var(--text2)}
+  .tl-list li{margin:5px 0}
+  .tl-list li::marker{color:var(--accent)}
+  .team-grid{grid-template-columns:repeat(4,1fr)}
+  .team-ic{font-size:19px;color:var(--accent-lt)}
+  .del-ic{font-size:18px;color:var(--accent-lt)}
+  .pay-unit{font-size:12px;color:var(--text3);font-weight:400}
+  .pricing-wrap{align-items:stretch}
+  .card-body a{color:var(--accent-lt)}
+  .asset-item .bullet{font-size:13px;margin-top:4px}
+  .price-item .ck{font-size:14px;margin-top:3px}
+
+  /* wide desktop: use the space */
+  @media (min-width:1200px){
+    .content{max-width:1240px;padding:64px clamp(48px,4vw,80px) 110px}
+    .topbar{padding:14px clamp(48px,4vw,80px)}
+    h1{font-size:44px}
+    .lede{font-size:17px;max-width:760px}
+    .card-body,.scope-body .sd,.del-body .dd,.ns-body .nd,.tl-body .td,.price-item,.asset-item,.x-row{font-size:14.5px}
+    .vids{grid-template-columns:minmax(0,1fr) 280px;gap:32px}
+  }
+  @media (min-width:1600px){
+    .content{max-width:1400px}
+  }
+  /* tablet */
+  @media (max-width:1100px) and (min-width:769px){
+    .flow{grid-template-columns:repeat(3,minmax(0,1fr))}
+    .fstep:nth-child(3)::after{display:none}
+    .metric-grid{grid-template-columns:repeat(2,1fr)}
+    .team-grid{grid-template-columns:repeat(2,1fr)}
+  }
+  /* phone */
+  @media (max-width:768px){
+    .co{margin-bottom:24px}
+    .co img{height:20px}
+    .m-n{font-size:28px}
+    .vids{grid-template-columns:1fr;gap:18px}
+    .vids>div:last-child{max-width:230px;margin:0 auto;width:100%}
+    .flow{grid-template-columns:1fr 1fr;gap:8px}
+    .fstep::after{display:none}
+    .fstep{padding:14px 12px}
+    .team-grid{grid-template-columns:1fr 1fr}
+    .pay-row{align-items:flex-start}
+  }
+
+  /* ── ONE SCROLLING PAGE ── */
+  .sec,.sec.on{display:block;animation:none;padding:64px 0;border-top:1px solid var(--border);scroll-margin-top:72px}
+  .content>.sec:first-child{border-top:none;padding-top:0}
+  .nav{cursor:pointer}
+  @media (max-width:768px){.sec,.sec.on{padding:44px 0;scroll-margin-top:70px}}
+  .gst{font-size:14px;font-weight:500;color:var(--text3);letter-spacing:0;font-family:'DM Mono',monospace;vertical-align:middle}
+
+  .deck{display:flex;align-items:center;gap:16px;padding:18px 20px;border-radius:14px;background:linear-gradient(135deg,rgba(139,107,247,.14),var(--bg2) 70%);border:1px solid var(--accent-border);text-decoration:none;color:var(--text);transition:border-color .2s,transform .2s}
+  .deck:hover{border-color:var(--accent);transform:translateY(-2px)}
+  .deck-ic{width:44px;height:44px;border-radius:12px;background:var(--accent-dim);border:1px solid var(--accent-border);display:grid;place-items:center;font-size:22px;color:var(--accent-lt);flex-shrink:0}
+  .deck-txt{display:flex;flex-direction:column;min-width:0}
+  .deck-t{font-size:16px;font-weight:600}
+  .deck-d{font-size:13.5px;color:var(--text2)}
+  .deck-go{margin-left:auto;display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:#fff;border-radius:999px;padding:9px 16px;font-size:13.5px;font-weight:600;white-space:nowrap}
+  .sb-deck{display:flex;align-items:center;gap:8px;margin-bottom:10px;color:var(--text2);text-decoration:none;font-size:13px}
+  .sb-deck:hover{color:var(--accent-lt)}
+  .sb-deck i:last-child{margin-left:auto;font-size:12px}
+  @media (max-width:768px){.deck{flex-wrap:wrap}.deck-go{margin-left:0}}
+
+  /* ── LSI ADDITIONS ── */
+  .co img.lsi{height:30px}
+  /* device stage */
+  .stage{display:flex;align-items:flex-end;gap:clamp(16px,2.6vw,40px);justify-content:center;margin-top:6px}
+  .laptop{flex:1 1 0;min-width:0;max-width:1180px}
+  .lid{background:#1C1C22;border:1px solid #33333D;border-radius:18px 18px 6px 6px;padding:12px 12px 14px;position:relative}
+  .lid::before{content:"";position:absolute;top:5px;left:50%;width:6px;height:6px;margin-left:-3px;border-radius:50%;background:#33333D}
+  .base{height:14px;margin:0 -5%;background:linear-gradient(#2A2A33,#17171C);border-radius:0 0 14px 14px;position:relative}
+  .base::after{content:"";position:absolute;left:42%;right:42%;top:0;height:5px;background:#101014;border-radius:0 0 6px 6px}
+  .scr{position:relative;overflow:hidden;background:#030303;border-radius:4px}
+  .laptop .scr{aspect-ratio:1440/900}
+  .dphone{flex:none;width:clamp(220px,min(19vw,calc((100vh - 250px)*.45)),330px);background:#111116;border:1px solid #34343F;border-radius:44px;padding:10px;box-shadow:0 30px 70px -24px rgba(0,0,0,.9)}
+  .dphone .scr{aspect-ratio:390/844;border-radius:34px}
+  .scr iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#030303}
+  .scr .ld{position:absolute;inset:0;display:grid;place-items:center;color:var(--text3);font-size:13px}
+  .stage .vl{margin-top:12px}
+  /* controls */
+  .ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 18px}
+  .ctl .lbl{font-size:13px;color:var(--text3);margin-right:2px}
+  .jump{min-height:40px;padding:0 15px;border-radius:999px;border:1px solid var(--border2);background:var(--bg2);color:var(--text);font:500 13.5px 'DM Sans',sans-serif;cursor:pointer;transition:border-color .15s,background .15s}
+  .jump:hover{border-color:var(--accent)}
+  .jump.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  .jump:focus-visible,.btn:focus-visible,.watch:focus-visible{outline:2px solid var(--accent-lt);outline-offset:2px}
+  .btns{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+  .btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;font:600 14px 'DM Sans',sans-serif;cursor:pointer;border:1px solid var(--accent-border);background:var(--accent-dim);color:var(--text);text-decoration:none}
+  .btn:hover{border-color:var(--accent)}
+  .btn.pri{background:var(--accent);border-color:var(--accent);color:#fff}
+  .btn i{font-size:17px}
+  .tip{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:16px;font-size:13px;color:var(--text3)}
+  .tip i{font-size:16px}
+  /* animation guide */
+  .anim{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+  .anim .card{display:flex;flex-direction:column;margin:0}
+  .anim .card-body{flex:1}
+  .watch{align-self:flex-start;margin-top:14px;display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 13px;border-radius:999px;border:1px solid var(--accent-border);background:var(--accent-dim);color:var(--accent-lt);font:600 12.5px 'DM Sans',sans-serif;cursor:pointer}
+  .watch:hover{border-color:var(--accent);color:#fff}
+  /* full screen viewer */
+  .full{position:fixed;inset:0;z-index:500;background:#000;display:none;flex-direction:column}
+  .full.open{display:flex}
+  .full-bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#0B0B0D;border-bottom:1px solid var(--border2);flex-wrap:wrap}
+  .full-bar .t{font-size:13.5px;font-weight:600;margin-right:auto}
+  .full-bar .btn{min-height:38px;padding:0 14px;font-size:13px}
+  .full iframe{flex:1;width:100%;border:0;background:#030303}
+  /* pricing */
+  .li-row{display:flex;align-items:center;gap:14px;padding:15px 0;border-bottom:1px solid var(--border)}
+  .li-row:last-child{border-bottom:none}
+  .li-ic{width:38px;height:38px;border-radius:10px;background:var(--bg3);border:1px solid var(--border2);display:grid;place-items:center;font-size:18px;color:var(--accent-lt);flex-shrink:0}
+  .li-t{font-size:15px;font-weight:600}
+  .li-d{font-size:13px;color:var(--text3);margin-top:2px}
+  .li-p{margin-left:auto;text-align:right;font:600 17px 'DM Mono',monospace;color:var(--accent);white-space:nowrap}
+  .li-p.req{color:var(--amber);font-size:14px}
+  .li-sum{display:flex;justify-content:space-between;align-items:baseline;padding:14px 0 2px;margin-top:4px;border-top:1px solid var(--border2);font-size:14px;color:var(--text2)}
+  .li-sum b{font:600 16px 'DM Mono',monospace;color:var(--text2);text-decoration:line-through;text-decoration-color:var(--text3)}
+  .save{display:inline-block;margin-top:6px;font:600 12px 'DM Mono',monospace;color:var(--green);background:var(--green-dim);border:1px solid rgba(79,209,139,.22);border-radius:6px;padding:3px 9px}
+  .logo-show{display:flex;align-items:center;justify-content:center;padding:34px 20px;border-radius:12px;background:#030303;border:1px solid var(--border2);margin-bottom:12px}
+  .logo-show img{height:74px;width:auto}
+  .langs{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+
+  @media (min-width:1500px){#design .stage{width:min(calc(100vw - 236px - 96px),1620px);position:relative;left:50%;transform:translateX(-50%)}}
+  @media (max-width:900px){.stage{flex-direction:column;align-items:center}.laptop{max-width:100%;width:100%;flex:none}.dphone{width:min(280px,72vw)}}
+  @media (max-width:768px){.li-row{flex-wrap:wrap}.li-p{margin-left:52px;text-align:left}.logo-show img{height:56px}}
+  @media (prefers-reduced-motion:reduce){.jump,.btn,.watch{transition:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <div class="mob-bar">
+    <div style="display:flex;align-items:center;gap:12px;">
+      <button class="hamburger" onclick="toggleSidebar()" aria-label="Menu"><span></span><span></span><span></span></button>
+      <div class="mob-logo">
+        <div class="mob-logo-ic">T</div>
+        <div><div class="mob-logo-t">Troopod</div><div class="mob-logo-s">LSI · Proposal 2026</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="mob-overlay" id="mobOverlay" onclick="toggleSidebar()"></div>
+  <div class="mob-section-hint" id="sectionHint">01 · Design Direction</div>
+
+  <nav class="sidebar">
+    <div class="sb-logo">
+      <div class="logo-ic">T</div>
+      <div><div class="logo-text">Troopod</div><div class="logo-sub">LSI · Proposal 2026</div></div>
+    </div>
+    <div class="sb-group">Overview</div>
+    <div class="nav on" data-sec="design"><span class="nav-n">01</span>Design Direction</div>
+    <div class="nav" data-sec="motion"><span class="nav-n">02</span>The Animations</div>
+    <div class="nav" data-sec="welcome"><span class="nav-n">03</span>Project Overview</div>
+    <div class="nav" data-sec="brief"><span class="nav-n">04</span>Understanding the Brief</div>
+    <div class="sb-group">Scope</div>
+    <div class="nav" data-sec="scope"><span class="nav-n">05</span>Scope of Work</div>
+    <div class="nav" data-sec="deliverables"><span class="nav-n">06</span>Deliverables</div>
+    <div class="sb-group">Execution</div>
+    <div class="nav" data-sec="team"><span class="nav-n">07</span>Team &amp; Resources</div>
+    <div class="nav" data-sec="timeline"><span class="nav-n">08</span>Timeline &amp; Milestones</div>
+    <div class="nav" data-sec="revisions"><span class="nav-n">09</span>Revision Policy</div>
+    <div class="sb-group">Commercial</div>
+    <div class="nav" data-sec="commercials"><span class="nav-n">10</span>Commercials</div>
+    <div class="nav" data-sec="assets"><span class="nav-n">11</span>Assets Required</div>
+    <div class="nav" data-sec="nextsteps"><span class="nav-n">12</span>Next Steps</div>
+    <div class="nav" data-sec="tnc"><span class="nav-n">13</span>Terms &amp; Conditions</div>
+    <div class="sb-ft"><a class="sb-deck" href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener"><i class="ph ph-presentation-chart"></i>Troopod deck<i class="ph-bold ph-arrow-up-right"></i></a><div class="sb-pill"><div class="dot"></div>LSI × Troopod</div></div>
+  </nav>
+
+  <div class="main">
+    <div class="topbar">
+      <div>
+        <div class="topbar-title">LSI Creative Technologies · Website, SEO &amp; Brand</div>
+        <div class="topbar-meta">Proposal · Website, multilingual, SEO, logo &amp; company profile · December 2026</div>
+      </div>
+      <div class="status-pill"><div class="dot"></div>Awaiting Sign-off</div>
+    </div>
+
+    <div class="content">
+
+      <!-- 01 DESIGN -->
+      <div class="sec on" id="design">
+        <div class="co"><span class="co-t">Troopod</span><span class="co-x">×</span><img class="lsi" src="img/lsi.svg" alt="LSI Creative Technologies"></div>
+        <div class="eye">01 · Design Direction</div>
+        <h1>The <em>proposed homepage</em>, live</h1>
+        <p class="lede">This is the working homepage, not a picture of it. Scroll inside the laptop or the phone to play the animations, press Play tour to watch the whole page scroll by itself, or open it full screen to see it at real size.</p>
+        <div class="btns">
+          <button type="button" class="btn pri" id="tourBtn"><i class="ph-fill ph-play"></i><span>Play tour</span></button>
+          <button type="button" class="btn" data-full="desktop"><i class="ph ph-arrows-out"></i>Open full screen</button>
+          <a class="btn" href="https://prayrit-troopod.github.io/lsi-home/" target="_blank" rel="noopener"><i class="ph ph-arrow-square-out"></i>Open in a new tab</a>
+        </div>
+        <div class="ctl" id="jumps" role="group" aria-label="Jump both screens to a part of the homepage"><span class="lbl">Jump to:</span></div>
+        <div class="stage">
+          <div class="laptop"><div class="lid"><div class="scr"><div class="ld">Loading the homepage…</div><iframe title="The LSI homepage on a laptop" data-src="site/index.html" data-w="1440" data-h="900"></iframe></div></div><div class="base"></div><p class="vl">Desktop · 1440 × 900</p></div>
+          <div><div class="dphone"><div class="scr"><div class="ld">Loading…</div><iframe title="The LSI homepage on a phone" data-src="site/index.html" data-w="390" data-h="844"></iframe></div></div><p class="vl">Mobile · 390 × 844</p></div>
+        </div>
+        <p class="tip"><i class="ph ph-mouse-scroll"></i>Scroll inside either screen. The animations are driven by scrolling, so scroll slowly to see each one.</p>
+        <div class="note"><strong>Concept only.</strong> The show photos, the event names in Recent shows and the phone number are placeholders. They are replaced with LSI's own shows, photos and details during design. The logo shown is the proposed direction, pending your approval.</div>
+      </div>
+
+      <!-- 02 MOTION -->
+      <div class="sec" id="motion">
+        <div class="eye">02 · The Animations</div>
+        <h1>What moves, and <em>where to see it</em></h1>
+        <p class="lede">The homepage tells LSI's story through motion, the way a show does. Each animation below plays as you scroll. Press Watch to send both screens to it, then scroll inside a screen, or press Play tour.</p>
+        <div class="anim" id="anim"></div>
+      </div>
+
+      <!-- 03 OVERVIEW -->
+      <div class="sec" id="welcome">
+        <div class="eye">03 · Project Overview</div>
+        <h1>A website that <em>looks like your shows</em></h1>
+        <p class="lede">This document is Troopod's proposal for LSI Creative Technologies. It covers how we read the brief, the design direction, the scope of work, team, timeline, revision policy and commercials for the website, multilingual setup, one-time SEO, logo and brand identity, and company profile.</p>
+
+        <div class="mlbl">Engagement at a glance</div>
+        <div class="metric-grid">
+          <div class="metric"><div class="m-n">5</div><div class="m-l">Services in one engagement</div></div>
+          <div class="metric"><div class="m-n">1 Jan</div><div class="m-l">Target launch, subject to approvals</div></div>
+          <div class="metric"><div class="m-n">3</div><div class="m-l">Design feedback rounds</div></div>
+          <div class="metric"><div class="m-n">₹1.75L</div><div class="m-l">Bundle price + GST</div></div>
+        </div>
+
+        <div class="mlbl">In scope</div>
+        <div class="chips">
+          <div class="chip"><i class="ph ph-browser ic"></i>Website</div>
+          <div class="chip"><i class="ph ph-translate ic"></i>Multilingual</div>
+          <div class="chip"><i class="ph ph-magnifying-glass ic"></i>One-time SEO</div>
+          <div class="chip"><i class="ph ph-pen-nib ic"></i>Logo &amp; branding</div>
+          <div class="chip"><i class="ph ph-presentation ic"></i>Company profile</div>
+        </div>
+
+        <div class="mlbl">What we are building</div>
+        <div class="g2">
+          <div class="card"><div class="card-label">Website</div><div class="card-title">A homepage that feels like a show</div><div class="card-body">A custom, fast website with scroll-driven motion, built from LSI's real work, so it never looks like a template or AI.</div></div>
+          <div class="card"><div class="card-label">Reach</div><div class="card-title">Ready for India, the GCC and Europe</div><div class="card-body">English by default, with more languages picked up from the visitor's browser, and SEO set up so venues and planners find LSI.</div></div>
+          <div class="card"><div class="card-label">Brand</div><div class="card-title">One look everywhere</div><div class="card-body">A logo, colours and type that carry from the website to social profiles and the company profile.</div></div>
+          <div class="card"><div class="card-label">Sales</div><div class="card-title">A company profile that sells</div><div class="card-body">An editable company profile in the new brand, to send to clients after a call.</div></div>
+        </div>
+
+        <div class="mlbl">See our work</div>
+        <a class="deck" href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener">
+          <span class="deck-ic"><i class="ph ph-presentation-chart"></i></span>
+          <span class="deck-txt"><span class="deck-t">Troopod for Brands</span><span class="deck-d">Our deck, with the brands we've worked with and what we built for them.</span></span>
+          <span class="deck-go">Open the deck <i class="ph-bold ph-arrow-up-right"></i></span>
+        </a>
+      </div>
+
+      <!-- 04 BRIEF -->
+      <div class="sec" id="brief">
+        <div class="eye">04 · Understanding the Brief</div>
+        <h1>The brief, and <em>how we read it</em></h1>
+        <p class="lede">Here is our reading of what LSI needs, from the kick-off call, so there are no surprises later.</p>
+        <div class="mlbl">Brief objectives (our read)</div>
+        <div class="scope-item"><div class="scope-num">01</div><div class="scope-body"><div class="st">Look premium, never AI-made</div><div class="sd">LSI has 17+ years in laser shows and projection mapping. The website should feel crafted and match the quality of the shows, not look generated or templated.</div></div></div>
+        <div class="scope-item"><div class="scope-num">02</div><div class="scope-body"><div class="st">Win clients across India, the GCC and Europe</div><div class="sd">Weddings, malls and retail, corporate and public events. Each visitor should see work like theirs and reach LSI in a tap.</div></div></div>
+        <div class="scope-item"><div class="scope-num">03</div><div class="scope-body"><div class="st">Speak the visitor's language</div><div class="sd">English by default, with Hindi, a South Indian language and possibly Arabic. The site picks the language from the browser, with no language screen up front.</div></div></div>
+        <div class="scope-item"><div class="scope-num">04</div><div class="scope-body"><div class="st">Be found on search</div><div class="sd">A one-time SEO setup so the site ranks for the shows LSI does, in the cities and countries it serves.</div></div></div>
+        <div class="scope-item"><div class="scope-num">05</div><div class="scope-body"><div class="st">A brand that holds together</div><div class="sd">A logo and brand colours, used the same way on the website, social profiles, proposals and the company profile.</div></div></div>
+        <div class="scope-item"><div class="scope-num">06</div><div class="scope-body"><div class="st">Launch on 1 January 2027</div><div class="sd">Hosting is already bought on Hostinger and the domain is lasershowinternational.com. The plan below works back from a 1 January launch.</div></div></div>
+      </div>
+
+      <!-- 05 SCOPE -->
+      <div class="sec" id="scope">
+        <div class="eye">05 · Scope of Work</div>
+        <h1>Five services, <em>one engagement</em></h1>
+        <p class="lede">Each service can be taken on its own. Taken together they share one brand, one design system and one launch.</p>
+
+        <div class="mlbl">01 · Website</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;"><div class="scope-num">01</div><div class="scope-body"><div class="st">Design</div><div class="sd">The homepage shown above, refined with LSI's real shows, plus the inner pages, designed for desktop and mobile in the new brand.</div></div></div>
+          <div class="scope-item"><div class="scope-num">02</div><div class="scope-body"><div class="st">Development</div><div class="sd">A fast, custom build with the scroll-driven animations, tested across browsers and phones, deployed on LSI's Hostinger hosting and domain.</div></div></div>
+          <div class="scope-item" style="border-bottom:none;padding-bottom:4px;"><div class="scope-num">03</div><div class="scope-body"><div class="st">Enquiries</div><div class="sd">An enquiry form, WhatsApp and phone links, with spam protection, so every enquiry reaches LSI.</div><span class="tag">₹1,00,000 + GST</span></div></div>
+        </div>
+
+        <div class="mlbl">02 · Multilingual</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;"><div class="scope-num">04</div><div class="scope-body"><div class="st">Language versions of the website</div><div class="sd">English as the default, with the languages LSI chooses. Each language gets its own web address, so search engines can list it.</div>
+            <div class="langs"><span class="chip">English (default)</span><span class="chip">हिन्दी Hindi</span><span class="chip">A South Indian language</span><span class="chip">العربية Arabic, optional</span></div></div></div>
+          <div class="scope-item" style="border-bottom:none;padding-bottom:4px;"><div class="scope-num">05</div><div class="scope-body"><div class="st">Browser-based detection</div><div class="sd">The site opens in the visitor's browser language when it has one, with no language screen up front, and a language switch in the header.</div><span class="tag" style="color:var(--amber);background:var(--amber-dim);border-color:rgba(232,162,61,.24)">Price on request</span></div></div>
+        </div>
+
+        <div class="mlbl">03 · One-time SEO</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;"><div class="scope-num">06</div><div class="scope-body"><div class="st">Keyword research</div><div class="sd">The searches that bring in show enquiries, such as laser shows, projection mapping and wedding entries, across the cities and countries LSI serves.</div></div></div>
+          <div class="scope-item"><div class="scope-num">07</div><div class="scope-body"><div class="st">On-page optimisation</div><div class="sd">Page titles, descriptions, headings and image text for every page, written to those searches.</div></div></div>
+          <div class="scope-item" style="border-bottom:none;padding-bottom:4px;"><div class="scope-num">08</div><div class="scope-body"><div class="st">Technical setup</div><div class="sd">Sitemap, robots file, page speed, structured data for the business and the FAQ, language tags for each version, and Google Search Console and Analytics.</div><span class="tag">₹50,000 + GST</span></div></div>
+        </div>
+
+        <div class="mlbl">04 · Logo &amp; branding</div>
+        <div class="card">
+          <div class="logo-show"><img src="img/lsi.svg" alt="Proposed LSI logo"></div>
+          <div class="card-body" style="margin-bottom:6px">Proposed direction: the L carries a laser beam slit, and the dot of the i is the green laser source. Pending your approval and a trademark check.</div>
+          <div class="scope-item"><div class="scope-num">09</div><div class="scope-body"><div class="st">Logo</div><div class="sd">The final logo with a stacked and a horizontal version, a symbol, and colour and one-colour versions for light and dark backgrounds.</div></div></div>
+          <div class="scope-item" style="border-bottom:none;padding-bottom:4px;"><div class="scope-num">10</div><div class="scope-body"><div class="st">Brand identity</div><div class="sd">Brand colours, type, short usage guidelines, a favicon, and profile pictures and covers for LSI's social accounts.</div><span class="tag">₹25,000 + GST</span></div></div>
+        </div>
+
+        <div class="mlbl">05 · Company profile</div>
+        <div class="card">
+          <div class="scope-item" style="padding-top:4px;border-bottom:none;padding-bottom:4px;"><div class="scope-num">11</div><div class="scope-body"><div class="st">Editable company profile</div><div class="sd">A company profile in the new brand, covering who LSI is, the shows, past work, process and contact details, as an editable deck LSI can update and send.</div><span class="tag">₹15,000 + GST</span></div></div>
+        </div>
+
+        <div class="mlbl">Not included</div>
+        <div class="card">
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>Photo and video shoots.</strong> The site uses LSI's own show photos and videos. New shoots are quoted separately.</span></div>
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>Hosting and domain.</strong> Already bought by LSI on Hostinger. Renewals stay with LSI.</span></div>
+          <div class="x-row"><i class="ph ph-x-circle"></i><span><strong>Ongoing SEO and ads.</strong> The SEO here is a one-time setup. Monthly SEO, content and paid ads are quoted separately.</span></div>
+        </div>
+      </div>
+
+      <!-- 06 DELIVERABLES -->
+      <div class="sec" id="deliverables">
+        <div class="eye">06 · Deliverables</div>
+        <h1>What you <em>walk away with</em></h1>
+        <div class="card" style="margin-top:8px;">
+          <div class="del-item" style="padding-top:4px;"><div class="del-ic"><i class="ph ph-browser"></i></div><div class="del-body"><div class="dt">A live website on lasershowinternational.com</div><div class="dd">Designed, built and launched on your Hostinger hosting, with a staging link for your review before it goes live.</div></div></div>
+          <div class="del-item"><div class="del-ic"><i class="ph ph-translate"></i></div><div class="del-body"><div class="dt">Language versions</div><div class="dd">The languages you choose, picked up from the visitor's browser, once the multilingual scope is confirmed.</div></div></div>
+          <div class="del-item"><div class="del-ic"><i class="ph ph-magnifying-glass"></i></div><div class="del-body"><div class="dt">SEO setup and keyword plan</div><div class="dd">A keyword plan, every page optimised, structured data, Search Console and Analytics, ready on launch day.</div></div></div>
+          <div class="del-item"><div class="del-ic"><i class="ph ph-pen-nib"></i></div><div class="del-body"><div class="dt">Logo and brand kit</div><div class="dd">Logo files (SVG and PNG), colours, type, guidelines, favicon and social profile assets.</div></div></div>
+          <div class="del-item" style="border-bottom:none;padding-bottom:4px;"><div class="del-ic"><i class="ph ph-presentation"></i></div><div class="del-body"><div class="dt">Company profile</div><div class="dd">An editable company profile deck in the new brand.</div></div></div>
+        </div>
+      </div>
+
+      <!-- 07 TEAM -->
+      <div class="sec" id="team">
+        <div class="eye">07 · Team &amp; Resource Allocation</div>
+        <h1>Who's <em>working on this</em></h1>
+        <div class="team-grid" style="margin-top:8px;">
+          <div class="team-card"><div class="team-ic"><i class="ph ph-compass"></i></div><div class="team-name">Senior Product Consultant</div><div class="team-role">Strategy &amp; Direction</div><div class="team-resp">Project direction, stakeholder alignment and quality oversight.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-paint-brush"></i></div><div class="team-name">Designer</div><div class="team-role">UI / UX &amp; Brand</div><div class="team-resp">Website design, logo, brand kit and the company profile.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-code"></i></div><div class="team-name">Developer</div><div class="team-role">Frontend</div><div class="team-resp">The build, animations, languages, QA and launch.</div></div>
+          <div class="team-card"><div class="team-ic"><i class="ph ph-chart-line-up"></i></div><div class="team-name">SEO Specialist</div><div class="team-role">Search</div><div class="team-resp">Keyword plan, on-page and technical SEO.</div></div>
+        </div>
+        <div class="mlbl">Stakeholder interaction</div>
+        <div class="g2">
+          <div class="card"><div class="card-label">From Troopod</div><div class="card-body">Status updates · Design links for each feedback round · Staging link before go-live</div></div>
+          <div class="card"><div class="card-label">From LSI</div><div class="card-body">Consolidated feedback per round · Show photos, videos and content · Hosting and domain access on schedule</div></div>
+        </div>
+      </div>
+
+      <!-- 08 TIMELINE -->
+      <div class="sec" id="timeline">
+        <div class="eye">08 · Timeline &amp; Milestones</div>
+        <h1>From sign-off to <em>launch on 1 January</em></h1>
+        <p class="lede">The homepage direction is already designed, which is what makes this timeline possible. Each step moves forward once the previous one is approved, so the timeline is subject to approvals.</p>
+        <div class="card">
+          <div class="tl-item" style="padding-top:4px;"><div class="tl-left"><div class="tl-week">17–20 Dec</div><div class="tl-dur">Design</div></div><div class="tl-body"><div class="tt">Brand and website design</div><div class="td">Kickoff, logo and brand finalised, homepage refined with LSI's real shows, inner pages designed. Feedback rounds 1 and 2.</div><div class="tl-tags"><span class="tl-tag">Kickoff</span><span class="tl-tag">Logo</span><span class="tl-tag">Round 1</span><span class="tl-tag">Round 2</span></div></div></div>
+          <div class="tl-item"><div class="tl-left"><div class="tl-week">21–24 Dec</div><div class="tl-dur">Sign-off</div></div><div class="tl-body"><div class="tt">Refine and sign off</div><div class="td">Round 3, then design sign-off. Keyword plan, company profile design and language copy prepared.</div><div class="tl-tags"><span class="tl-tag">Round 3</span><span class="tl-tag">Design sign-off</span><span class="tl-tag">Keyword plan</span><span class="tl-tag">Company profile</span></div></div></div>
+          <div class="tl-item"><div class="tl-left"><div class="tl-week">25–31 Dec</div><div class="tl-dur">Build</div></div><div class="tl-body"><div class="tt">Build, optimise, test</div><div class="td">Website build on Hostinger, language versions, SEO setup, testing on browsers and phones, and staging review.</div><div class="tl-tags"><span class="tl-tag">Build</span><span class="tl-tag">Languages</span><span class="tl-tag">SEO setup</span><span class="tl-tag">Staging review</span></div></div></div>
+          <div class="tl-item" style="border-bottom:none;padding-bottom:4px;"><div class="tl-left"><div class="tl-week">1 Jan 2027</div><div class="tl-dur">Launch</div></div><div class="tl-body"><div class="tt">Go live</div><div class="td">The site goes live on lasershowinternational.com and is submitted to Google.</div><div class="tl-tags"><span class="tl-tag">Launch</span></div></div></div>
+        </div>
+        <div class="note"><strong>Subject to approvals.</strong> The 1 January launch depends on sign-off by 17 December, timely approvals at each step, and LSI's photos, content and hosting access arriving on schedule.</div>
+      </div>
+
+      <!-- 09 REVISIONS -->
+      <div class="sec" id="revisions">
+        <div class="eye">09 · Revision Policy</div>
+        <h1>Three rounds in design, <em>freeze after sign-off</em></h1>
+        <p class="lede">Three design feedback rounds are included, plus one review on staging. All major changes happen in the design rounds.</p>
+        <div class="card card-accent">
+          <div class="card-label">The design freeze rule</div>
+          <div class="card-title">Design sign-off is the point of no return.</div>
+          <div class="card-body">All major changes (layout, sections, visual direction, logo) must happen before the design is approved. After sign-off, only minor amends are included. Major rework after sign-off is scoped and billed separately and moves the timeline.</div>
+        </div>
+        <div class="mlbl">Review rounds</div>
+        <div class="rev-table-wrap"><table class="rev-table">
+          <thead><tr><th>Round</th><th>Stage</th><th>Scope</th><th></th></tr></thead>
+          <tbody>
+            <tr><td>Round 1</td><td>Website, logo, company profile</td><td>Design direction, layout, section order, logo and colours</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Round 2</td><td>Revised designs</td><td>Changes from round 1 reviewed and refined</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Round 3</td><td>Final design</td><td>Last refinements, then design sign-off</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>Staging review</td><td>Built site</td><td>Animations, mobile experience, languages, links, copy accuracy. Minor amends only.</td><td><span class="badge badge-green">Included</span></td></tr>
+            <tr><td>More rounds</td><td>Beyond the above</td><td>Any feedback round beyond the four above</td><td><span class="badge badge-amber">Billed separately</span></td></tr>
+          </tbody>
+        </table></div>
+        <div class="g2" style="margin-top:14px">
+          <div class="card"><div class="card-label">Minor amends (included after sign-off)</div><div class="card-body" style="line-height:2">Copy corrections · Photo swaps · Colour tweaks within the design · Button label or link updates · Mobile fixes found in QA</div></div>
+          <div class="card"><div class="card-label" style="color:var(--amber)">Major rework (billed separately after sign-off)</div><div class="card-body" style="line-height:2">Restructuring sections · Adding new sections or pages · Changing the visual direction or logo · New animations · More languages</div></div>
+        </div>
+      </div>
+
+      <!-- 10 COMMERCIALS -->
+      <div class="sec" id="commercials">
+        <div class="eye">10 · Commercials</div>
+        <h1>Clear, <em>upfront pricing</em></h1>
+        <p class="lede">Each service is priced on its own. Taken together, the bundle saves ₹15,000. All prices exclude GST, which is added at 18%.</p>
+        <div class="pricing-wrap">
+          <div class="price-card rec">
+            <div class="price-tag">Best value</div>
+            <div class="price-head"><div class="price-type">One-time · bundle</div><div class="price-name">Website, SEO &amp; brand</div><div class="price-sub">Website + one-time SEO + logo &amp; branding + company profile</div></div>
+            <div class="price-body">
+              <div class="price-amount">₹1,75,000 <span class="gst">+ GST</span></div>
+              <div class="price-breakdown">₹1,90,000 if taken separately · excl. 18% GST</div>
+              <div class="save">You save ₹15,000</div>
+              <div style="height:14px"></div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Website design and development, with the animations shown</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>One-time SEO setup and keyword plan</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Logo and brand identity kit</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>Editable company profile</div>
+              <div class="price-item"><i class="ph-bold ph-check ck"></i>3 design feedback rounds + staging review</div>
+            </div>
+          </div>
+          <div class="price-card">
+            <div class="price-head"><div class="price-type">One-time · per service</div><div class="price-name">Pick what you need</div><div class="price-sub">Each service on its own</div></div>
+            <div class="price-body" id="lines"></div>
+          </div>
+        </div>
+        <div class="note"><strong>Multilingual is priced separately.</strong> Its price depends on the languages LSI picks (Hindi, a South Indian language, Arabic) and who supplies the translations. We confirm it after the language choice, and it is added to either option.</div>
+        <div class="mlbl">Payment terms</div>
+        <div class="card">
+          <div class="pay-row"><div><div class="pay-label">Advance</div><div class="pay-sub">On sign-off, to begin work</div></div><div class="pay-amount">50% · ₹87,500 <span class="pay-unit">+ GST</span></div></div>
+          <div class="pay-row"><div><div class="pay-label">Balance</div><div class="pay-sub">On go-live</div></div><div class="pay-amount">50% · ₹87,500 <span class="pay-unit">+ GST</span></div></div>
+          <div class="card-body" style="margin-top:10px">Amounts shown for the bundle. For individual services, the same 50 / 50 split applies to the services chosen.</div>
+        </div>
+      </div>
+
+      <!-- 11 ASSETS -->
+      <div class="sec" id="assets">
+        <div class="eye">11 · Assets Required</div>
+        <h1>What we need <em>from your side</em></h1>
+        <p class="lede">Troopod handles design, development, SEO and the brand. These are the inputs we need to start and keep to the 1 January launch.</p>
+        <div class="mlbl">Required at kickoff</div>
+        <div class="card">
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Hostinger and domain access:</strong> to set up staging and launch on lasershowinternational.com.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Logo decision:</strong> approval of the proposed direction, or feedback for round 1.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Languages:</strong> which South Indian language, and whether Arabic is needed.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Designated reviewer:</strong> one contact who gives consolidated feedback on each round.</span></div>
+        </div>
+        <div class="mlbl">Required during design</div>
+        <div class="card">
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Show photos and videos:</strong> LSI's own, cleared for use online, with the event, place and year for each.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Business details:</strong> phone and WhatsApp number, address, client names you can show, and the founder's photo and story.</span></div>
+          <div class="asset-item"><i class="ph-bold ph-arrow-right bullet"></i><span><strong>Google access:</strong> Google Business Profile and any existing Search Console or Analytics accounts.</span></div>
+        </div>
+      </div>
+
+      <!-- 12 NEXT STEPS -->
+      <div class="sec" id="nextsteps">
+        <div class="eye">12 · Next Steps</div>
+        <h1>Let's get <em>this moving</em></h1>
+        <p class="lede">Once the engagement is confirmed, this is the order of actions to keep the 1 January launch.</p>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Sign-off and advance</div><div class="nd">Sign-off on this proposal and the 50% advance (plus GST). Work begins the next business day.</div></div><div class="ns-own">LSI</div></div>
+          <div class="ns-item"><div class="ns-num">02</div><div class="ns-body"><div class="nt">Choose the services and languages</div><div class="nd">Confirm the bundle or the services you want, and the languages, so the multilingual price can be confirmed.</div></div><div class="ns-own">LSI</div></div>
+          <div class="ns-item"><div class="ns-num">03</div><div class="ns-body"><div class="nt">Kickoff call</div><div class="nd">Logo feedback, pages, show photos, content and access.</div></div><div class="ns-own">Both teams</div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Design begins</div><div class="nd">Troopod shares round 1 of the website, logo and company profile.</div></div><div class="ns-own">Troopod</div></div>
+        </div>
+        <div class="mlbl">Questions or additions</div>
+        <div class="card card-accent"><div class="card-body">If any part of this proposal needs clarification or changes, reach out directly. We're happy to walk through it on a call before sign-off.<br><br><span style="color:var(--text3)">Troopod contact:</span> <a href="mailto:prayrit.k@pushstart.in">prayrit.k@pushstart.in</a><br><span style="color:var(--text3)">Our work:</span> <a href="https://troopoddeck.pages.dev/" target="_blank" rel="noopener">troopoddeck.pages.dev</a></div></div>
+      </div>
+
+      <!-- 13 TNC -->
+      <div class="sec" id="tnc">
+        <div class="eye">13 · Terms &amp; Conditions</div>
+        <h1>Protecting <em>both sides</em></h1>
+        <p class="lede">These terms govern the engagement between Troopod and LSI Creative Technologies. By confirming this proposal, both parties agree to the following.</p>
+        <div class="mlbl">Payment &amp; cancellation</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">01</div><div class="ns-body"><div class="nt">Advance is non-refundable</div><div class="nd">The advance is non-refundable once work has begun.</div></div></div>
+          <div class="ns-item"><div class="ns-num">02</div><div class="ns-body"><div class="nt">Cancellation mid-project</div><div class="nd">If the project is cancelled after work has begun, LSI is invoiced for the work completed up to that point, pro rata against the total project value.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">03</div><div class="ns-body"><div class="nt">Payment delays</div><div class="nd">Work does not move to the next phase until the corresponding payment is received. Troopod may pause work if a payment is overdue by more than 7 business days, and timelines move accordingly.</div></div></div>
+        </div>
+        <div class="mlbl">Scope &amp; changes</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">04</div><div class="ns-body"><div class="nt">Change requests</div><div class="nd">Work outside the agreed scope (more pages, new sections after sign-off, extra feedback rounds, more languages, shoots) is scoped and quoted separately. No out-of-scope work begins without written confirmation.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">05</div><div class="ns-body"><div class="nt">Design freeze</div><div class="nd">After design sign-off, no major structural or visual changes are made without a change request. Minor amends as defined in the Revision Policy are exempt.</div></div></div>
+        </div>
+        <div class="mlbl">Timelines &amp; delays</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">06</div><div class="ns-body"><div class="nt">Client-side delays</div><div class="nd">Late feedback, photos, content or access extend the timeline accordingly. Troopod is not responsible for missed dates caused by these delays.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">07</div><div class="ns-body"><div class="nt">Formal sign-off</div><div class="nd">A written email or WhatsApp confirmation from LSI counts as sign-off at every stage: design approval, staging approval and go-live. Verbal confirmation or silence does not.</div></div></div>
+        </div>
+        <div class="mlbl">Content, IP &amp; liability</div>
+        <div class="card">
+          <div class="ns-item" style="padding-top:4px;"><div class="ns-num">08</div><div class="ns-body"><div class="nt">Client-supplied content</div><div class="nd">Troopod is not responsible for the accuracy, legality or rights of content supplied by LSI, including show photos and videos.</div></div></div>
+          <div class="ns-item"><div class="ns-num">09</div><div class="ns-body"><div class="nt">Logo and trademark</div><div class="nd">Troopod designs the logo to be original. Trademark search and registration are LSI's responsibility and are not part of this engagement.</div></div></div>
+          <div class="ns-item"><div class="ns-num">10</div><div class="ns-body"><div class="nt">Search rankings</div><div class="nd">SEO sets the site up to rank well. Search engines decide rankings, so no specific position or traffic is guaranteed.</div></div></div>
+          <div class="ns-item"><div class="ns-num">11</div><div class="ns-body"><div class="nt">Ownership on full payment</div><div class="nd">Ownership of the designs, logo, code and assets created for this project transfers to LSI on receipt of the final payment. Until then they remain Troopod's intellectual property.</div></div></div>
+          <div class="ns-item"><div class="ns-num">12</div><div class="ns-body"><div class="nt">Portfolio rights</div><div class="nd">Troopod may feature the completed work in its portfolio and case studies unless LSI asks otherwise in writing before the project begins.</div></div></div>
+          <div class="ns-item"><div class="ns-num">13</div><div class="ns-body"><div class="nt">Confidentiality</div><div class="nd">Both parties keep the terms of this engagement, including pricing and project details, confidential.</div></div></div>
+          <div class="ns-item"><div class="ns-num">14</div><div class="ns-body"><div class="nt">Third-party systems</div><div class="nd">Troopod is not responsible for outages, changes or limits in Hostinger, Google or other third-party systems.</div></div></div>
+          <div class="ns-item" style="border-bottom:none;padding-bottom:4px;"><div class="ns-num">15</div><div class="ns-body"><div class="nt">Limitation of liability</div><div class="nd">Troopod's total liability is limited to the fees paid for this project. Troopod is not liable for indirect, consequential or business losses.</div></div></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<div class="full" id="full" role="dialog" aria-modal="true" aria-label="The homepage, full screen">
+  <div class="full-bar">
+    <span class="t">LSI homepage · full screen</span>
+    <button type="button" class="btn" id="fullTour"><i class="ph-fill ph-play"></i><span>Play tour</span></button>
+    <button type="button" class="btn pri" id="fullClose"><i class="ph ph-x"></i>Close</button>
+  </div>
+  <iframe title="The LSI homepage, full screen" id="fullFrame"></iframe>
+</div>
+
+<script>
+{
+  /* pricing lines */
+  const L=[["ph-browser","Website","Design + development","₹1,00,000"],["ph-translate","Multilingual","Languages + browser detection",""],["ph-magnifying-glass","One-time SEO","Keywords, on-page, technical","₹50,000"],["ph-pen-nib","Logo & branding","Logo + brand kit","₹25,000"],["ph-presentation","Company profile","Editable deck","₹15,000"]];
+  document.getElementById('lines').innerHTML=L.map(l=>'<div class="li-row"><div class="li-ic"><i class="ph '+l[0]+'"></i></div><div><div class="li-t">'+l[1]+'</div><div class="li-d">'+l[2]+'</div></div><div class="li-p'+(l[3]?'':' req')+'">'+(l[3]?l[3]+' <span class="pay-unit">+ GST</span>':'Price on request')+'</div></div>').join('')+'<div class="li-sum"><span>Total, taken separately</span><b>₹1,90,000</b></div>';
+
+  /* the homepage: sections and animations */
+  const STMT='section[aria-label="About LSI in brief"]';
+  const J=[["Hero",""],["Statement",STMT],["Recent shows","#work"],["Founder","#about"],["Process","#process"],["Enquiry form","#contact"],["FAQ","#faq"]];
+  const A=[
+    ["ph-cylinder","Hero","A 3D ring of show photos","Twenty show photos turn slowly on a 3D cylinder behind the giant name. On scroll the name lifts away, the ring tightens and collapses into one photo, which grows, holds, then sinks behind the next section.",""],
+    ["ph-text-aa","Statement","Words light up as you read","The line about what LSI does lights up word by word as you scroll, overlapping the end of the hero so the two flow into each other.",STMT],
+    ["ph-magnifying-glass-plus","Recent shows","Zoom into the work","Twelve show tiles pop in as the section enters, then the camera dives into the featured tile until it fills the screen.","#work"],
+    ["ph-film-strip","Event types","A vertical reel","Inside the zoom, Weddings, Malls and retail, and Corporate and public slide up like a reel, with the photos moving at a different speed to the titles.","#work",0.55],
+    ["ph-stack","Process","Cards that stack","The headline rises in word by word, then each of the five steps arrives as a full card that covers the last, which shrinks back and dims.","#process"],
+    ["ph-envelope-simple","Enquiry","The form is the final card","The enquiry form arrives as the sixth card of the stack, so asking for a show is the last step of the process.","#contact"],
+    ["ph-navigation-arrow","Header","A header that gets out of the way","The header is clear over the hero, becomes a floating bar once you scroll, hides as you read down and returns as soon as you scroll up.",STMT]
+  ];
+  document.getElementById('anim').innerHTML=A.map((a,i)=>'<div class="card"><div class="card-label"><i class="ph '+a[0]+'"></i> '+a[1]+'</div><div class="card-title">'+a[2]+'</div><div class="card-body">'+a[3]+'</div><button type="button" class="watch" data-i="'+i+'"><i class="ph-fill ph-play"></i>Watch</button></div>').join('');
+
+  const frames=[...document.querySelectorAll('.scr iframe')];
+  const fullEl=document.getElementById('full'),fullFrame=document.getElementById('fullFrame');
+  const live=()=>frames.concat(fullEl.classList.contains('open')?[fullFrame]:[]);
+
+  /* scale each live site to its device screen */
+  const fit=scr=>{const f=scr.querySelector('iframe'),w=+f.dataset.w,h=+f.dataset.h,s=scr.clientWidth/w;f.style.width=w+'px';f.style.height=h+'px';f.style.transform='scale('+s+')'};
+  const ro=new ResizeObserver(es=>es.forEach(e=>fit(e.target)));
+  document.querySelectorAll('.scr').forEach(s=>{fit(s);ro.observe(s)});
+
+  /* load the frames (plus a timed fallback, since hidden tabs pause observers) */
+  const load=f=>{if(!f.dataset.src)return;f.addEventListener('load',()=>{const l=f.parentNode.querySelector('.ld');if(l)l.remove();hook(f)});f.src=f.dataset.src;f.removeAttribute('data-src')};
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){frames.forEach(load);io.disconnect()}}),{rootMargin:'400px 0px'});
+  io.observe(document.querySelector('.stage'));
+  addEventListener('load',()=>setTimeout(()=>frames.forEach(load),1500));
+
+  /* where a target sits inside a frame */
+  const yOf=(w,sel,frac)=>{if(!sel)return 0;const el=w.document.querySelector(sel);if(!el)return null;const r=el.getBoundingClientRect();return Math.max(0,r.top+w.scrollY+(frac?r.height*frac:0))};
+
+  /* eased scroll inside a frame, driven from here */
+  const glide=(w,to)=>{const from=w.scrollY,d=to-from,dur=Math.min(1400,400+Math.abs(d)*.08),t0=performance.now(),e=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+    cancelAnimationFrame(w.__g);const step=now=>{const k=Math.min(1,(now-t0)/dur);w.scrollTo({top:from+d*e(k),behavior:'instant'});if(k<1)w.__g=requestAnimationFrame(step)};w.__g=requestAnimationFrame(step)};
+  const goAll=(sel,frac)=>{stopTour();live().forEach(f=>{try{const w=f.contentWindow,y=yOf(w,sel,frac);if(y!==null)glide(w,y)}catch(e){}})};
+
+  /* jump chips */
+  const jb=document.getElementById('jumps');
+  jb.insertAdjacentHTML('beforeend',J.map((j,i)=>'<button type="button" class="jump'+(i?'':' on')+'" data-i="'+i+'">'+j[0]+'</button>').join(''));
+  jb.addEventListener('click',ev=>{const b=ev.target.closest('.jump');if(!b)return;jb.querySelectorAll('.jump').forEach(c=>c.classList.toggle('on',c===b));goAll(J[+b.dataset.i][1])});
+
+  /* watch buttons: bring the screens into view, send them to the animation, then play */
+  document.getElementById('anim').addEventListener('click',ev=>{const b=ev.target.closest('.watch');if(!b)return;const a=A[+b.dataset.i];
+    scrollTo({top:document.getElementById('jumps').getBoundingClientRect().top+scrollY-(innerWidth<769?70:84),behavior:'smooth'});frames.forEach(load);
+    setTimeout(()=>{goAll(a[4],a[5]);setTimeout(startTour,1500)},700)});
+
+  /* tour: every live frame scrolls slowly by itself so the animations play */
+  let touring=false,raf=0,last=0;
+  const tourBtns=[document.getElementById('tourBtn'),document.getElementById('fullTour')];
+  const setBtns=()=>tourBtns.forEach(b=>{b.querySelector('i').className=touring?'ph-fill ph-pause':'ph-fill ph-play';b.querySelector('span').textContent=touring?'Pause tour':'Play tour'});
+  const tick=now=>{const dt=Math.min(.05,(now-last)/1000);last=now;let moving=false;
+    live().forEach(f=>{try{const w=f.contentWindow,max=w.document.documentElement.scrollHeight-w.innerHeight;if(w.scrollY<max-1){w.__ty=Math.min(max,(w.__ty??w.scrollY)+w.innerHeight*.32*dt);w.scrollTo({top:w.__ty,behavior:'instant'});moving=true}}catch(e){}});
+    if(moving)raf=requestAnimationFrame(tick);else stopTour()};
+  function startTour(){frames.forEach(load);live().forEach(f=>{try{const w=f.contentWindow;cancelAnimationFrame(w.__g);const max=w.document.documentElement.scrollHeight-w.innerHeight;if(w.scrollY>=max-1)w.scrollTo({top:0,behavior:'instant'});w.__ty=w.scrollY}catch(e){}});touring=true;setBtns();last=performance.now();cancelAnimationFrame(raf);raf=requestAnimationFrame(tick)}
+  function stopTour(){touring=false;cancelAnimationFrame(raf);setBtns()}
+  tourBtns.forEach(b=>b.addEventListener('click',()=>touring?stopTour():startTour()));
+  /* the visitor taking over inside a frame stops the tour */
+  function hook(f){try{const w=f.contentWindow;if(f!==fullFrame){const st=w.document.createElement('style');st.textContent='html{scrollbar-width:none}html::-webkit-scrollbar{display:none}';w.document.head.appendChild(st)}['wheel','touchstart','keydown','pointerdown'].forEach(t=>w.addEventListener(t,()=>{if(touring)stopTour()},{passive:true}))}catch(e){}}
+
+  /* full screen viewer */
+  const openFull=()=>{stopTour();if(!fullFrame.src)fullFrame.src='site/index.html';fullFrame.onload=()=>hook(fullFrame);fullEl.classList.add('open');document.body.style.overflow='hidden';fullEl.querySelector('#fullClose').focus();try{fullEl.requestFullscreen&&fullEl.requestFullscreen().catch(()=>{})}catch(e){}};
+  const closeFull=()=>{stopTour();fullEl.classList.remove('open');document.body.style.overflow='';try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}};
+  document.querySelectorAll('[data-full]').forEach(b=>b.addEventListener('click',openFull));
+  document.getElementById('fullClose').addEventListener('click',closeFull);
+  addEventListener('keydown',e=>{if(e.key==='Escape'&&fullEl.classList.contains('open'))closeFull()});
+  document.addEventListener('fullscreenchange',()=>{if(!document.fullscreenElement&&fullEl.classList.contains('open'))closeFull()});
+
+  /* sidebar + scroll spy */
+  const navs=[...document.querySelectorAll('.nav[data-sec]')];
+  const hint=document.getElementById('sectionHint');
+  const setActive=id=>{navs.forEach(n=>n.classList.toggle('on',n.dataset.sec===id));const sec=document.getElementById(id);if(hint&&sec)hint.textContent=sec.querySelector('.eye').textContent};
+  window.toggleSidebar=()=>{document.querySelector('.sidebar').classList.toggle('open');document.getElementById('mobOverlay').classList.toggle('open')};
+  navs.forEach(n=>n.addEventListener('click',()=>{
+    document.getElementById(n.dataset.sec).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+    history.replaceState(null,'','#'+n.dataset.sec);setActive(n.dataset.sec);
+    document.querySelector('.sidebar').classList.remove('open');document.getElementById('mobOverlay').classList.remove('open');
+  }));
+  const secs=[...document.querySelectorAll('.sec')];
+  const spy=()=>{const y=innerHeight*.3;let cur=secs[0].id;for(const s of secs){if(s.getBoundingClientRect().top<=y)cur=s.id}
+    if(innerHeight+scrollY>=document.documentElement.scrollHeight-4)cur=secs[secs.length-1].id;setActive(cur)};
+  addEventListener('scroll',spy,{passive:true});spy();
+}
+</script>
+</body>
+</html>
